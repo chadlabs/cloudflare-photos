@@ -1,0 +1,114 @@
+*{box-sizing:border-box}
+
+/* Dark is the default palette. The build's THEME_INIT script (see
+   build-gallery.sh) sets data-theme="light"|"dark" on <html> before first
+   paint, preferring a saved localStorage choice, then the OS setting, then
+   dark. The @media block below is a no-JS fallback that mirrors that same
+   "OS setting, else dark" logic. */
+:root{
+  --bg:#17181a;
+  --header-bg:#1f2023;
+  --header-border:rgba(255,255,255,.08);
+  --fg:#f2f2f4;
+  --muted:#98989d;
+  --card-bg:#232326;
+  --shadow:rgba(0,0,0,.4);
+  --shadow-hover:rgba(0,0,0,.55);
+  --link:#6cb2ff;
+}
+:root[data-theme="light"]{
+  --bg:#f5f5f7;
+  --header-bg:#fff;
+  --header-border:#e5e5ea;
+  --fg:#1c1c1e;
+  --muted:#86868b;
+  --card-bg:#fff;
+  --shadow:rgba(0,0,0,.08);
+  --shadow-hover:rgba(0,0,0,.14);
+  --link:#0071e3;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme]){
+    --bg:#f5f5f7;
+    --header-bg:#fff;
+    --header-border:#e5e5ea;
+    --fg:#1c1c1e;
+    --muted:#86868b;
+    --card-bg:#fff;
+    --shadow:rgba(0,0,0,.08);
+    --shadow-hover:rgba(0,0,0,.14);
+    --link:#0071e3;
+  }
+}
+
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);color:var(--fg);transition:background .2s ease,color .2s ease}
+
+header{position:relative;padding:36px 64px;text-align:center;background:var(--header-bg);
+  border-bottom:1px solid var(--header-border);transition:background .2s ease,border-color .2s ease}
+header h1{margin:0 0 10px;font-size:26px;font-weight:700;letter-spacing:-.3px}
+header a{color:var(--link);text-decoration:none;font-size:14px;font-weight:500}
+header a:hover{text-decoration:underline}
+
+/* Hidden by default (inline style on the element) so the other skins that
+   share this same button markup render nothing; !important opts this skin
+   in to showing and styling it. */
+#theme-toggle{
+  display:inline-flex !important;
+  position:absolute;top:50%;right:20px;transform:translateY(-50%);
+  width:38px;height:38px;align-items:center;justify-content:center;
+  border-radius:50%;border:1px solid var(--header-border);
+  background:var(--card-bg);cursor:pointer;font-size:16px;line-height:1;padding:0;
+  transition:background .2s ease,transform .2s ease}
+#theme-toggle:hover{transform:translateY(-50%) scale(1.08)}
+#theme-toggle::before{content:"\1F319"}
+:root[data-theme="light"] #theme-toggle::before{content:"\2600\FE0F"}
+
+/* Scale with the viewport instead of stopping dead at a fixed pixel cap —
+   a hard max-width left wide/ultrawide windows with a big empty margin
+   while narrow windows already reflowed columns fine via column-width. */
+.wrap{max-width:min(96vw,2400px);margin:0 auto;padding:24px 20px 60px}
+
+/* Home page (album covers): a uniform auto-fill grid, not masonry columns.
+   CSS multi-column's column-count balances for even column *height* — with
+   only a handful of albums it picks fewer, wider columns even when the
+   viewport has room for more, leaving wide windows with dead space on the
+   right. A real grid has no such content-dependent shortfall: it always
+   uses as many minmax(260px,1fr) columns as the width allows, matching the
+   "fill available width" behavior narrow screens already had. Trade-off:
+   covers get cropped to a fixed ratio instead of keeping natural height. */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{display:block;border-radius:14px;overflow:hidden;background:var(--card-bg);text-decoration:none;color:inherit;
+  box-shadow:0 1px 3px var(--shadow),0 1px 2px var(--shadow);
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px var(--shadow-hover)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card .cap{display:block;padding:12px 14px 14px;font-size:15px;font-weight:600}
+.cap small{display:block;color:var(--muted);font-weight:400;font-size:12.5px;margin-top:2px}
+
+/* Album pages (individual photos): true waterfall masonry via CSS columns.
+   Images keep their natural aspect ratio (no cropping) — the whole point of
+   masonry — and albums have enough photos that column-count reliably fills
+   the available width instead of hitting the few-items shortfall above. */
+.pgrid{column-count:1;column-gap:16px}
+@media (min-width:520px){.pgrid{column-count:2}}
+@media (min-width:800px){.pgrid{column-count:3}}
+@media (min-width:1080px){.pgrid{column-count:4}}
+@media (min-width:1360px){.pgrid{column-count:5}}
+@media (min-width:1640px){.pgrid{column-count:6}}
+@media (min-width:1920px){.pgrid{column-count:7}}
+@media (min-width:2200px){.pgrid{column-count:8}}
+.pgrid a{display:block;width:100%;margin:0 0 16px;break-inside:avoid;
+  border-radius:14px;overflow:hidden;background:var(--card-bg);
+  box-shadow:0 1px 3px var(--shadow),0 1px 2px var(--shadow);
+  transition:transform .2s ease,box-shadow .2s ease}
+.pgrid a:hover{transform:translateY(-3px);box-shadow:0 10px 24px var(--shadow-hover)}
+.pgrid img{width:100%;height:auto;display:block}
+
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:50}
+#lb img{max-width:94vw;max-height:92vh;object-fit:contain;border-radius:8px}
+#lb .x,#lb .n,#lb .p{position:absolute;color:#fff;cursor:pointer;user-select:none;font-size:34px;padding:14px;opacity:.8;transition:opacity .2s}
+#lb .x:hover,#lb .n:hover,#lb .p:hover{opacity:1}
+#lb .x{top:6px;right:10px}#lb .p{left:6px;top:50%;transform:translateY(-50%)}#lb .n{right:6px;top:50%;transform:translateY(-50%)}
+#lb .dl{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:#fff;background:rgba(255,255,255,.14);padding:8px 18px;border-radius:20px;font-size:13px;text-decoration:none;cursor:pointer;opacity:.85;transition:opacity .2s,background .2s}
+#lb .dl:hover{opacity:1;background:rgba(255,255,255,.24)}

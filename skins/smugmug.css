@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;500&display=swap');
+
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#57585a;color:#f0f0f0}
+
+header{padding:52px 20px 34px;text-align:center;background:#333436;border-bottom:1px solid rgba(255,255,255,.08)}
+header h1{margin:0 0 14px;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:38px;letter-spacing:.3px;color:#fff}
+header a{display:inline-block;color:#cfcfcf;text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.25);padding-top:14px}
+header a:hover{color:#fff;border-color:#fff}
+
+.wrap{max-width:1440px;margin:0 auto;padding:0}
+
+/* Edge-to-edge grid, no radius, no gaps — the SmugMug "browse" look */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2px;background:#232324}
+.card{position:relative;display:block;border-radius:0;overflow:hidden;background:#232324;aspect-ratio:3/2;color:inherit;text-decoration:none}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.card:hover img{transform:scale(1.05)}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.82));font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.card .cap::before{content:"";width:15px;height:12px;flex:0 0 auto;border:1.5px solid rgba(255,255,255,.85);border-radius:2px;background:radial-gradient(circle at 30% 35%,rgba(255,255,255,.85) 1.5px,transparent 1.6px)}
+.cap small{display:block;color:#bbb;font-weight:400;font-size:12px;letter-spacing:.3px}
+
+/* Album detail page — same edge-to-edge treatment, larger tiles */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px;background:#232324}
+.pgrid a{display:block;border-radius:0;overflow:hidden;aspect-ratio:3/2;background:#232324}
+.pgrid img{width:100%;height:100%;object-fit:cover;display:block}
+
+#lb{position:fixed;inset:0;background:rgba(15,15,16,.97);display:none;align-items:center;justify-content:center;z-index:50}
+#lb img{max-width:94vw;max-height:92vh;object-fit:contain}
+#lb .x,#lb .n,#lb .p{position:absolute;color:#f0f0f0;cursor:pointer;user-select:none;font-size:32px;padding:14px;opacity:.75;transition:opacity .2s}
+#lb .x:hover,#lb .n:hover,#lb .p:hover{opacity:1}
+#lb .x{top:6px;right:10px}#lb .p{left:6px;top:50%;transform:translateY(-50%)}#lb .n{right:6px;top:50%;transform:translateY(-50%)}
+#lb .dl{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:#fff;background:rgba(255,255,255,.14);padding:8px 18px;border-radius:20px;font-size:13px;font-family:'Inter',-apple-system,sans-serif;letter-spacing:.3px;text-decoration:none;cursor:pointer;opacity:.85;transition:opacity .2s,background .2s}
+#lb .dl:hover{opacity:1;background:rgba(255,255,255,.24)}

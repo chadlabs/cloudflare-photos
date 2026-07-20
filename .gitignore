@@ -1,0 +1,23 @@
+# Generated output — rebuild with ./build-gallery.sh
+/site/
+*.tgz
+
+# Unzipped photo exports and any off-machine zip backups — large personal
+# media, not source. Re-derived from your own .zip exports via albums.conf.
+/albums/
+/originals-backup/
+
+# Personal, machine-specific config — holds your real album names, zip
+# basenames, and unlisted/sort-order choices. build-gallery.sh generates a
+# generic starter template automatically if this file is missing.
+/albums.conf
+
+# OS cruft
+.DS_Store
+
+# Local Claude Code tool settings — machine-specific, not project source
+/.claude/settings.local.json
+
+# Personal deployment record — names a real bucket and domain, unlike the
+# generic README-setup-guide.md.
+/IMPLEMENTATION-NOTES.md
